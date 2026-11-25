@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: 180 intervalos y 30 días, salario cubre gastos
+ok 1 - 180 intervalos y 30 días, salario cubre gastos
+  ---
+  duration_ms: 2.374769
+  type: 'test'
+  ...
+# Subtest: capacitación 10 intervalos; salario cambia en el undécimo
+ok 2 - capacitación 10 intervalos; salario cambia en el undécimo
+  ---
+  duration_ms: 0.333592
+  type: 'test'
+  ...
+# Subtest: negocio liquida bruto y costo por separado
+ok 3 - negocio liquida bruto y costo por separado
+  ---
+  duration_ms: 0.159886
+  type: 'test'
+  ...
+# Subtest: mejoras únicas con efectos independientes
+ok 4 - mejoras únicas con efectos independientes
+  ---
+  duration_ms: 0.313662
+  type: 'test'
+  ...
+# Subtest: 60% de inversión recuperable y venta única
+ok 5 - 60% de inversión recuperable y venta única
+  ---
+  duration_ms: 0.243149
+  type: 'test'
+  ...
+# Subtest: ahorrar no crea dinero ni altera patrimonio
+ok 6 - ahorrar no crea dinero ni altera patrimonio
+  ---
+  duration_ms: 0.141879
+  type: 'test'
+  ...
+# Subtest: fronteras de clasificación
+ok 7 - fronteras de clasificación
+  ---
+  duration_ms: 0.154107
+  type: 'test'
+  ...
+# Subtest: deudas contractuales descuentan patrimonio
+ok 8 - deudas contractuales descuentan patrimonio
+  ---
+  duration_ms: 0.10836
+  type: 'test'
+  ...
+# Subtest: un impago detiene reloj hasta resolver
+ok 9 - un impago detiene reloj hasta resolver
+  ---
+  duration_ms: 0.59023
+  type: 'test'
+  ...
+# Subtest: derrota anticipada tiene prioridad
+ok 10 - derrota anticipada tiene prioridad
+  ---
+  duration_ms: 0.42686
+  type: 'test'
+  ...
+# Subtest: no avanzar durante pausa
+ok 11 - no avanzar durante pausa
+  ---
+  duration_ms: 0.174938
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.836494

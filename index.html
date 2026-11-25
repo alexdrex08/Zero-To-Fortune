@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Zero to Fortune · Prototipo técnico</title>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div>
+                <p class="eyebrow">PROTOTIPO TÉCNICO · 0.1</p>
+                <h1>ZERO <em>TO</em> FORTUNE</h1>
+                <p>Aprende a administrar tu dinero. Economía en kyons (K).</p>
+            </div>
+            <div class="controls"><button id="pause">▶ Iniciar reloj</button><button id="step" class="secondary">Avanzar
+                    1 intervalo (prueba)</button><button id="reset" class="outline">Nueva partida</button></div>
+        </header>
+        <section class="grid stats" aria-label="Estado actual">
+            <article><span>Saldo disponible</span><strong id="cash">4.000K</strong></article>
+            <article><span>Ahorros</span><strong id="savings">0K</strong></article>
+            <article><span>Día virtual</span><strong id="day">1 / 30</strong></article>
+            <article><span>Intervalos</span><strong id="interval">0 / 180</strong></article>
+            <article><span>Patrimonio neto</span><strong id="worth">4.000K</strong></article>
+            <article><span>Puntuación provisional</span><strong id="points">0/100</strong></article>
+        </section>
+        <section id="warning" class="warning hidden" role="alert" aria-live="assertive">
+            <h2>Obligación sin pagar</h2>
+            <p>El tiempo está detenido. Retira ahorros o vende negocios para resolver el impago. Los créditos todavía no
+                están habilitados en este prototipo.</p>
+            <p id="due"></p>
+            <div class="controls"><button id="resolve">Pagar obligación</button><button id="forfeit"
+                    class="danger">Declarar derrota (prueba)</button></div>
+        </section>
+        <div class="grid main-cols">
+            <section class="panel">
+                <h2>Trabajo y capacitación</h2>
+                <p>Nivel laboral: <strong id="level">1</strong>. Salario por intervalo: <strong
+                        id="salary">200K</strong></p>
+                <p id="training">Sin capacitación activa.</p><button id="train">Capacitarse por 3.000K</button>
+                <h2>Planificación</h2><label for="amount">Cantidad en kyons para trasladar</label><input id="amount"
+                    type="number" min="1" step="1" value="500" inputmode="numeric">
+                <div class="controls"><button id="save" class="secondary">Ahorrar</button><button id="withdraw"
+                        class="secondary">Retirar ahorro</button></div>
+                <p class="hint">Ahorrar es opcional. Los traslados no crean ganancias ni puntos artificiales.</p>
+            </section>
+            <section class="panel">
+                <h2>Emprendimientos</h2>
+                <div id="businesses" class="business-list"></div>
+            </section>
+        </div>
+        <section class="panel">
+            <h2>Progreso y evaluación</h2>
+            <p>Meta financiera: <strong>50.000K</strong>. Máximo: <strong>60 puntos financieros</strong> y <strong>40
+                    educativos</strong>.</p>
+            <div class="meter">
+                <div id="meter-fill"></div>
+            </div>
+            <p id="score-info"></p>
+            <div id="result" aria-live="polite"></div>
+            <p class="hint">80–100: ganaste · 50–79,99: ganaste con dificultades · menos de 50: perdiste. La derrota por
+                impago tiene prioridad.</p>
+        </section>
+        <section class="panel">
+            <h2>Últimos movimientos</h2>
+            <ol id="ledger" class="ledger"></ol>
+        </section>
+        <footer>
+            <p>Esta es una prueba técnica local, no una versión publicada. Sin cuentas, seguimiento, integraciones ni
+                analítica. Crédito, eventos aleatorios y guardado persistente: todavía no implementados.</p>
+        </footer>
+        <div id="announce" class="sr-only" aria-live="polite"></div>
+    </main>
+    <script type="module" src="src/app.mjs"></script>
+</body>
+
+</html>
