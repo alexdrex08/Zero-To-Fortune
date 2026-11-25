@@ -13,7 +13,7 @@
     <main class="wrap">
         <header>
             <div>
-                <p class="eyebrow">PROTOTIPO TÉCNICO · 0.1</p>
+                <p class="eyebrow">PROTOTIPO TÉCNICO · 0.2</p>
                 <h1>ZERO <em>TO</em> FORTUNE</h1>
                 <p>Aprende a administrar tu dinero. Economía en kyons (K).</p>
             </div>
@@ -30,8 +30,8 @@
         </section>
         <section id="warning" class="warning hidden" role="alert" aria-live="assertive">
             <h2>Obligación sin pagar</h2>
-            <p>El tiempo está detenido. Retira ahorros o vende negocios para resolver el impago. Los créditos todavía no
-                están habilitados en este prototipo.</p>
+            <p>El tiempo está detenido. Puedes retirar ahorros, vender negocios o consultar ofertas de crédito para
+                resolver el impago.</p>
             <p id="due"></p>
             <div class="controls"><button id="resolve">Pagar obligación</button><button id="forfeit"
                     class="danger">Declarar derrota (prueba)</button></div>
@@ -53,6 +53,29 @@
                 <div id="businesses" class="business-list"></div>
             </section>
         </div>
+        <section class="panel" id="credit-panel" aria-labelledby="credit-heading">
+            <h2 id="credit-heading">Créditos y planificación</h2>
+            <p class="hint">Compara capital, costo total, vencimientos y pago anticipado. Un préstamo no es un ingreso
+                permanente.</p>
+            <div class="controls" id="loan-settings">
+                <div><label for="loan-amount">Capital solicitado (voluntario)</label><input id="loan-amount"
+                        type="number" min="500" max="7000" step="1" value="2000"></div>
+                <div><label for="loan-term">Plazo</label><select id="loan-term">
+                        <option value="5">5 días</option>
+                        <option value="10" selected>10 días</option>
+                    </select></div>
+                <div><label for="loan-purpose">Destino del crédito</label><select id="loan-purpose">
+                        <option value="none">Liquidez / uso general</option>
+                        <option value="bebidas">Abrir puesto de bebidas</option>
+                        <option value="comidas">Abrir puesto de comidas</option>
+                    </select></div>
+            </div>
+            <div class="controls"><button id="loan-quote" class="secondary">Comparar ofertas</button></div>
+            <p id="loan-context" class="hint" aria-live="polite"></p>
+            <div id="loan-offers" class="offers" aria-live="polite"></div>
+            <h3>Préstamos activos</h3>
+            <div id="active-debts" class="offers"></div>
+        </section>
         <section class="panel">
             <h2>Progreso y evaluación</h2>
             <p>Meta financiera: <strong>50.000K</strong>. Máximo: <strong>60 puntos financieros</strong> y <strong>40
@@ -71,7 +94,8 @@
         </section>
         <footer>
             <p>Esta es una prueba técnica local, no una versión publicada. Sin cuentas, seguimiento, integraciones ni
-                analítica. Crédito, eventos aleatorios y guardado persistente: todavía no implementados.</p>
+                analítica. Eventos aleatorios, guardado persistente y backend: todavía no implementados. El crédito está
+                disponible para pruebas técnicas.</p>
         </footer>
         <div id="announce" class="sr-only" aria-live="polite"></div>
     </main>

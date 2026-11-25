@@ -257,3 +257,53 @@ footer {
         width: 100%
     }
 }
+
+select {
+    min-width: 155px;
+    display: block;
+    margin: 7px 0 12px;
+    padding: 10px;
+    border: 1px solid #8296ad;
+    border-radius: 8px;
+    background: #0f1929;
+    color: white
+}
+
+select:focus-visible {
+    outline: 3px solid #ffcf62;
+    outline-offset: 3px
+}
+
+.offers {
+    display: grid;
+    gap: 12px;
+    margin: 14px 0 18px
+}
+
+.offer {
+    border: 1px solid #4a6077;
+    border-radius: 12px;
+    background: #202f46;
+    padding: 14px
+}
+
+.offer h4 {
+    margin: 0 0 6px
+}
+
+.offer p {
+    margin: 5px 0
+}
+
+.offer.rejected {
+    opacity: .78;
+    border-color: #b78585
+}
+
+.status-ok {
+    color: #88e8c4
+}
+
+.status-no {
+    color: #ffcccc
+}
