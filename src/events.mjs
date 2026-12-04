@@ -1,0 +1,33 @@
+/** Eventos jugables experimentales; las consecuencias son visibles antes de elegir. */
+export const EVENT_DEFS=[
+ {id:'proveedor',title:'Un proveedor propone un acuerdo',description:'¿Pagas ahora por materiales que mejorarán tus ventas temporalmente?',lesson:'Un descuento comercial solo beneficia si conservas suficiente liquidez.',options:[{label:'Anticipar 300K',cash:-300,bonus:45,duration:12,why:'Pagaste 300K por una mejora temporal de 45K cada intervalo durante 12 intervalos.'},{label:'Mantener contrato',cash:0,why:'Priorizar liquidez puede ser mejor que aceptar todos los descuentos.'}]},
+ {id:'urgencia',title:'Un gasto inesperado',description:'Una reparación doméstica requiere 450K. Puedes repararla ahora o pagar una solución provisional.',lesson:'Un fondo de emergencia reduce la dependencia de préstamos.',options:[{label:'Pagar reparación: 450K',cash:-450,why:'Una emergencia afecta al efectivo disponible, incluso si tienes activos.'},{label:'Solución temporal: 250K',cash:-250,why:'La solución más barata protege liquidez hoy, pero no garantiza ser la mejor a largo plazo.'},{label:'Aplazar reparación (penalización)',cash:0,bonus:-30,duration:8,why:'Posponer no cuesta hoy, pero simula pérdidas de 30K por intervalo durante ocho intervalos.'}]},
+ {id:'promocion',title:'¿Comprar por impulso?',description:'Una promoción de artículos no esenciales aparece en tu móvil.',lesson:'Una oferta no es un ahorro si no necesitabas comprar el producto.',options:[{label:'Comprar: 320K',cash:-320,why:'Reduciste tu liquidez por un gasto no esencial.'},{label:'Ignorar oferta',cash:0,why:'Distinguir necesidad de deseo protege tu presupuesto.'}]},
+ {id:'cliente',title:'Un cliente pide un servicio extra',description:'Te ofrecen un encargo opcional que requiere una inversión inicial.',lesson:'Comparar coste inicial y rendimiento ayuda a evitar negocios inviables.',options:[{label:'Aceptar encargo: 200K',cash:-200,bonus:35,duration:10,why:'Invertiste 200K para recibir 35K adicionales durante 10 intervalos.'},{label:'No aceptar',cash:0,why:'No toda oportunidad requiere actuar.'}]},
+ {id:'revision',title:'Revisión de tus obligaciones',description:'Puedes reservar una cantidad para imprevistos o mantener efectivo disponible.',lesson:'El ahorro es una reserva de liquidez, no una ganancia automática.',options:[{label:'Apartar 300K en ahorros',save:300,why:'Transferiste efectivo a una reserva que podrás retirar.'},{label:'Conservar el efectivo',cash:0,why:'Elegiste no inmovilizar efectivo en este momento.'}]},
+ {id:'mantenimiento',title:'Mantenimiento preventivo',description:'Una revisión de equipos puede prevenir gastos imprevistos.',lesson:'El mantenimiento tiene un coste ahora y puede reducir riesgos futuros; esta simulación simplificada modela una bonificación temporal.',options:[{label:'Invertir 400K',cash:-400,bonus:65,duration:9,why:'Invertiste 400K y recibes una bonificación temporal de productividad.'},{label:'Posponer',cash:0,why:'Mantienes liquidez pero renuncias al beneficio simulado.'}]},
+ {id:'ahorro',title:'Ingreso extraordinario',description:'Recibes 300K por una actividad adicional. Decide dónde mantenerlo.',lesson:'El efectivo y los ahorros forman parte de tu patrimonio; traspasar dinero no lo multiplica.',options:[{label:'Depositar 300K en ahorros',saveIncome:300,why:'El ingreso se transfirió directamente a tu reserva de ahorros.'},{label:'Conservar 300K en efectivo',cash:300,why:'El ingreso aumentó tu saldo líquido.'}]},
+ {id:'reclamo',title:'Reclamo de un cliente',description:'Un cliente solicita una compensación. La confianza comercial tiene valor.',lesson:'Los gastos por calidad y atención al cliente deben entrar en el presupuesto.',options:[{label:'Reembolsar: 180K',cash:-180,why:'Atendiste el reclamo, reduciendo tu efectivo.'},{label:'Ofrecer ajuste: 100K',cash:-100,why:'Negociaste una solución de menor coste inmediato.'},{label:'Postergar (penalización)',cash:0,bonus:-20,duration:6,why:'Aplazar puede afectar los próximos ingresos; se aplican pérdidas temporales simuladas.'}]},
+ {id:'negociacion',title:'Nueva tarifa de insumos',description:'Puedes negociar un descuento temporal en tus costes.',lesson:'La eficiencia significa gastar menos para mantener la actividad productiva.',options:[{label:'Negociar: 150K',cash:-150,bonus:25,duration:10,why:'Pagaste la negociación y obtienes beneficios durante 10 intervalos.'},{label:'Continuar igual',cash:0,why:'Rechazaste asumir costes nuevos.'}]},
+ {id:'evaluacion',title:'Balance de mitad de campaña',description:'Es momento de revisar si tus ingresos cubren tus obligaciones.',lesson:'El patrimonio incluye activos y deudas, mientras que la liquidez es dinero disponible para pagar hoy.',options:[{label:'Revisar y continuar',cash:0,why:'Evaluar el presupuesto es una decisión financiera consciente.'},{label:'Reservar 200K',save:200,why:'Separaste parte del efectivo para una obligación futura.'}]}
+];
+function safe(s){if(s.pendingEvent||s.pendingDue||s.completed||s.failed)return false;return true;}
+export function maybeEvent(s){
+ if(!s.eventsEnabled || s.tick===0 || s.tick%12!==0 || s.tick>=180 || !safe(s))return null;
+ const idx=s.tick/12-1, def=EVENT_DEFS[idx%EVENT_DEFS.length];
+ s.pendingEvent={id:def.id,tick:s.tick,sequence:idx};return s.pendingEvent;
+}
+export function pendingEventDetails(s){return s.pendingEvent?EVENT_DEFS[s.pendingEvent.sequence%EVENT_DEFS.length]:null;}
+export function resolveEvent(s,choice){
+ const ev=pendingEventDetails(s);if(!ev)throw Error('No hay un evento pendiente');
+ const option=ev.options[choice];if(!option)throw Error('Opción inexistente');
+ const cost=-(option.cash||0)+(option.save||0);
+ if(cost>s.cash)throw Error('Efectivo insuficiente para esta opción');
+ if(option.cash){s.cash+=option.cash;s.ledger.push({tick:s.tick,type:'evento',amount:option.cash,desc:`${ev.title} · ${option.label}`});}
+ if(option.save){s.cash-=option.save;s.savings+=option.save;s.ledger.push({tick:s.tick,type:'ahorro_evento',amount:0,desc:`Ahorro: ${option.save}K`});}
+ if(option.saveIncome){s.savings+=option.saveIncome;s.ledger.push({tick:s.tick,type:'ingreso_ahorrado',amount:option.saveIncome,desc:ev.title});}
+ if(option.bonus){s.effects??=[];s.effects.push({perInterval:option.bonus,remaining:option.duration,source:ev.id});}
+ s.events.push({tick:s.tick,event:ev.id,choice,why:option.why});s.lastLesson={title:ev.title,body:option.why};s.pendingEvent=null;
+ return option.why;
+}
+export function applyEffects(s){if(!s.effects)return;for(const e of s.effects){if(e.remaining>0){s.cash+=e.perInterval;s.ledger.push({tick:s.tick,type:'efecto',amount:e.perInterval,desc:`Efecto temporal · ${e.source}`});e.remaining--;}}s.effects=s.effects.filter(e=>e.remaining>0);}

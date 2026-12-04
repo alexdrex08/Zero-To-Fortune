@@ -1,105 +1,51 @@
 <!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <title>Zero to Fortune · Prototipo técnico</title>
-    <link rel="stylesheet" href="src/style.css">
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+ <meta name="description" content="Prototipo local de juego educativo financiero Zero to Fortune.">
+ <title>Zero to Fortune · Laboratorio financiero v0.3</title>
+ <link rel="stylesheet" href="src/style.css">
 </head>
-
-<body>
-    <main class="wrap">
-        <header>
-            <div>
-                <p class="eyebrow">PROTOTIPO TÉCNICO · 0.2</p>
-                <h1>ZERO <em>TO</em> FORTUNE</h1>
-                <p>Aprende a administrar tu dinero. Economía en kyons (K).</p>
-            </div>
-            <div class="controls"><button id="pause">▶ Iniciar reloj</button><button id="step" class="secondary">Avanzar
-                    1 intervalo (prueba)</button><button id="reset" class="outline">Nueva partida</button></div>
-        </header>
-        <section class="grid stats" aria-label="Estado actual">
-            <article><span>Saldo disponible</span><strong id="cash">4.000K</strong></article>
-            <article><span>Ahorros</span><strong id="savings">0K</strong></article>
-            <article><span>Día virtual</span><strong id="day">1 / 30</strong></article>
-            <article><span>Intervalos</span><strong id="interval">0 / 180</strong></article>
-            <article><span>Patrimonio neto</span><strong id="worth">4.000K</strong></article>
-            <article><span>Puntuación provisional</span><strong id="points">0/100</strong></article>
-        </section>
-        <section id="warning" class="warning hidden" role="alert" aria-live="assertive">
-            <h2>Obligación sin pagar</h2>
-            <p>El tiempo está detenido. Puedes retirar ahorros, vender negocios o consultar ofertas de crédito para
-                resolver el impago.</p>
-            <p id="due"></p>
-            <div class="controls"><button id="resolve">Pagar obligación</button><button id="forfeit"
-                    class="danger">Declarar derrota (prueba)</button></div>
-        </section>
-        <div class="grid main-cols">
-            <section class="panel">
-                <h2>Trabajo y capacitación</h2>
-                <p>Nivel laboral: <strong id="level">1</strong>. Salario por intervalo: <strong
-                        id="salary">200K</strong></p>
-                <p id="training">Sin capacitación activa.</p><button id="train">Capacitarse por 3.000K</button>
-                <h2>Planificación</h2><label for="amount">Cantidad en kyons para trasladar</label><input id="amount"
-                    type="number" min="1" step="1" value="500" inputmode="numeric">
-                <div class="controls"><button id="save" class="secondary">Ahorrar</button><button id="withdraw"
-                        class="secondary">Retirar ahorro</button></div>
-                <p class="hint">Ahorrar es opcional. Los traslados no crean ganancias ni puntos artificiales.</p>
-            </section>
-            <section class="panel">
-                <h2>Emprendimientos</h2>
-                <div id="businesses" class="business-list"></div>
-            </section>
-        </div>
-        <section class="panel" id="credit-panel" aria-labelledby="credit-heading">
-            <h2 id="credit-heading">Créditos y planificación</h2>
-            <p class="hint">Compara capital, costo total, vencimientos y pago anticipado. Un préstamo no es un ingreso
-                permanente.</p>
-            <div class="controls" id="loan-settings">
-                <div><label for="loan-amount">Capital solicitado (voluntario)</label><input id="loan-amount"
-                        type="number" min="500" max="7000" step="1" value="2000"></div>
-                <div><label for="loan-term">Plazo</label><select id="loan-term">
-                        <option value="5">5 días</option>
-                        <option value="10" selected>10 días</option>
-                    </select></div>
-                <div><label for="loan-purpose">Destino del crédito</label><select id="loan-purpose">
-                        <option value="none">Liquidez / uso general</option>
-                        <option value="bebidas">Abrir puesto de bebidas</option>
-                        <option value="comidas">Abrir puesto de comidas</option>
-                    </select></div>
-            </div>
-            <div class="controls"><button id="loan-quote" class="secondary">Comparar ofertas</button></div>
-            <p id="loan-context" class="hint" aria-live="polite"></p>
-            <div id="loan-offers" class="offers" aria-live="polite"></div>
-            <h3>Préstamos activos</h3>
-            <div id="active-debts" class="offers"></div>
-        </section>
-        <section class="panel">
-            <h2>Progreso y evaluación</h2>
-            <p>Meta financiera: <strong>50.000K</strong>. Máximo: <strong>60 puntos financieros</strong> y <strong>40
-                    educativos</strong>.</p>
-            <div class="meter">
-                <div id="meter-fill"></div>
-            </div>
-            <p id="score-info"></p>
-            <div id="result" aria-live="polite"></div>
-            <p class="hint">80–100: ganaste · 50–79,99: ganaste con dificultades · menos de 50: perdiste. La derrota por
-                impago tiene prioridad.</p>
-        </section>
-        <section class="panel">
-            <h2>Últimos movimientos</h2>
-            <ol id="ledger" class="ledger"></ol>
-        </section>
-        <footer>
-            <p>Esta es una prueba técnica local, no una versión publicada. Sin cuentas, seguimiento, integraciones ni
-                analítica. Eventos aleatorios, guardado persistente y backend: todavía no implementados. El crédito está
-                disponible para pruebas técnicas.</p>
-        </footer>
-        <div id="announce" class="sr-only" aria-live="polite"></div>
-    </main>
-    <script type="module" src="src/app.mjs"></script>
-</body>
-
-</html>
+<body><a class="skip" href="#juego">Saltar al juego</a>
+ <div class="shell"><header class="topbar">
+  <div><span class="eyebrow">SIMULADOR EDUCATIVO · PILOTO V0.3</span><h1>ZERO <span>TO</span> FORTUNE</h1><p class="tagline">30 días para construir tu futuro · Cada decisión cuenta</p></div>
+  <div class="clockbox"><div><span class="muted">Día</span> <strong id="day">1 / 30</strong><span class="muted"> · Intervalo </span><strong id="interval">0 / 180</strong></div><div class="progress" aria-label="Progreso de la partida"><div id="time-fill"></div></div>
+   <div class="controls"><button id="pause">▶ Iniciar reloj</button><button class="secondary" id="step">+1 intervalo (test)</button><button class="outline" id="reset">Reiniciar</button></div>
+  </div>
+ </header>
+ <main id="juego">
+  <section class="hud" aria-label="Indicadores del jugador">
+   <article><span>💵 Efectivo</span><strong id="cash">4.000K</strong></article><article><span>🏦 Ahorros</span><strong id="savings">0K</strong></article><article><span>📈 Patrimonio neto</span><strong id="worth">4.000K</strong></article><article><span>📜 Deuda contractual</span><strong id="debt-total">0K</strong></article><article><span>⭐ Puntos provisionales</span><strong id="points">0/100</strong></article>
+  </section>
+  <section id="warning" class="warning hidden" role="alert"><h2>⚠ Obligación sin pagar</h2><p>El reloj está detenido. Retira ahorros, vende activos o revisa un crédito de emergencia para pagar.</p><p id="due"></p><div class="controls"><button id="resolve">Pagar obligaciones</button><button class="danger" id="forfeit">Declarar derrota (prueba)</button></div></section>
+  <div class="play-layout">
+   <section class="panel actions" aria-labelledby="title-actions"><div class="section-title"><span class="eyebrow">TUS DECISIONES</span><h2 id="title-actions">Tu camino financiero</h2></div>
+    <div class="subpanel"><h3>🧰 Desarrollo profesional</h3><p>Empleo nivel <strong id="level">1</strong> · Salario <strong id="salary">200K</strong>/intervalo</p><p id="training" class="muted">Sin capacitación activa.</p><button id="train">Estudiar · 3.000K</button></div>
+    <div class="subpanel"><h3>🏪 Emprendimientos</h3><p class="hint">Completa una mejora de cada tipo para ascender de nivel. Máximo: nivel 5.</p><div id="businesses" class="business-list"></div></div>
+    <div class="subpanel"><h3>🪙 Reserva personal</h3><label for="amount">Cantidad de kyons que deseas transferir</label><input id="amount" type="number" min="1" step="1" value="500" inputmode="numeric"><div class="controls"><button id="save" class="secondary">Ahorrar</button><button id="withdraw" class="secondary">Retirar</button></div><p class="hint">Mover dinero a ahorros no lo multiplica.</p></div>
+   </section>
+   <aside class="panel learn" aria-labelledby="title-learn"><span class="eyebrow">ACADEMIA FINANCIERA</span><h2 id="title-learn">Aprende mientras juegas</h2><p>Conceptos breves relacionados con tus decisiones. Abre las preguntas para aprender.</p>
+    <div id="lesson" class="lesson" aria-live="polite"><strong>Primera recomendación</strong><p>La liquidez es el dinero disponible hoy; el patrimonio también incluye activos y deudas.</p></div>
+    <details><summary>¿Por qué un crédito no es una ganancia?</summary><p>Un crédito aumenta el efectivo hoy, pero crea una obligación de pago futuro con intereses. El dinero prestado no aumenta por sí solo el patrimonio neto.</p></details>
+    <details><summary>¿Qué es el interés simple?</summary><p>Se calcula sobre el capital inicial: capital × tasa diaria × cantidad de días. Aquí se redondea a kyons enteros.</p></details>
+    <details><summary>¿Qué significa capacidad de pago?</summary><p>Es el margen de ingresos recurrentes que queda después de gastos y cuotas existentes. Los prestamistas evalúan si puede cubrir una nueva cuota.</p></details>
+    <details><summary>¿Qué es liquidez?</summary><p>Es efectivo disponible para atender obligaciones. Puedes tener mucho patrimonio y aun así quedarte sin efectivo para pagar.</p></details>
+    <details><summary>¿Qué son ingresos brutos y costes operativos?</summary><p>El ingreso bruto es lo facturado; los costes operativos mantienen el negocio en marcha. La ganancia neta de cada intervalo es la diferencia.</p></details>
+    <details><summary>¿Para qué sirven las mejoras?</summary><p>Productividad eleva el ingreso bruto. Eficiencia reduce los costes, sin llegar a cero. Completar ambas impulsa el nivel base del negocio.</p></details>
+    <details><summary>¿Qué ocurre con el pago anticipado?</summary><p>Si el contrato lo permite, puedes cancelar el capital pendiente y los intereses ya devengados, sin pagar intereses futuros no causados.</p></details>
+    <details><summary>¿Cómo se calcula el resultado final?</summary><p>Hasta 60 puntos por patrimonio neto (meta 50.000K) y hasta 40 puntos educativos. 80 o más: victoria excelente; 50 a menos de 80: victoria con dificultades.</p></details>
+   </aside>
+  </div>
+  <section class="panel loans" id="credit-panel" aria-labelledby="credit-heading"><span class="eyebrow">DECISIONES DE FINANCIACIÓN</span><h2 id="credit-heading">Créditos y obligaciones</h2><p class="hint">Compara coste total, plazos y condiciones. Un préstamo no es ingreso permanente.</p>
+    <div class="loan-settings"><div><label for="loan-amount">Capital solicitado</label><input id="loan-amount" type="number" min="500" max="7000" step="1" value="2000"></div><div><label for="loan-term">Plazo</label><select id="loan-term"><option value="5">5 días</option><option value="10" selected>10 días</option></select></div><div><label for="loan-purpose">Destino</label><select id="loan-purpose"><option value="none">Uso general</option><option value="bebidas">Abrir puesto de bebidas</option><option value="comidas">Abrir puesto de comidas</option></select></div><div class="loan-submit"><button id="loan-quote" class="secondary">Comparar ofertas</button></div></div>
+    <p id="loan-context" class="hint" aria-live="polite"></p><div id="loan-offers" class="offers" aria-live="polite"></div><h3>Contratos activos</h3><div id="active-debts" class="offers"></div>
+  </section>
+  <div class="bottom-layout"><section class="panel"><span class="eyebrow">TU OBJETIVO</span><h2>Evaluación final</h2><p>Patrimonio objetivo: <strong>50.000K</strong></p><div class="progress scorebar" aria-label="Puntuación provisional"><div id="meter-fill"></div></div><p id="score-info"></p><p class="hint">80–100 victoria · 50–79,99 victoria con dificultades · menor de 50 derrota. Un impago irresoluble tiene prioridad.</p><p id="result" class="final-result" aria-live="polite"></p></section>
+   <section class="panel"><span class="eyebrow">HISTORIAL</span><h2>Diario de decisiones</h2><ol id="ledger" class="ledger"></ol></section></div>
+ </main>
+ <footer>Prototipo local de pruebas · Sin cuentas, cookies analíticas ni integraciones de seguimiento. Los eventos y niveles nuevos están en evaluación de balance; el guardado persistente y el backend aún están pendientes.</footer>
+ <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+ </div>
+ <div class="event-backdrop hidden" id="event-overlay" role="dialog" aria-modal="true" aria-labelledby="event-title"><section class="event-card"><span class="eyebrow">EVENTO · DECIDE TU CAMINO</span><h2 id="event-title"></h2><p id="event-description"></p><p id="event-teaching" class="lesson"></p><div id="event-options" class="event-options"></div></section></div>
+ <script type="module" src="src/app.mjs"></script>
+</body></html>
